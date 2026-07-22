@@ -18,6 +18,8 @@
 .mt-bcircle { transform-box: fill-box; transform-origin: center; animation: badgeBounce 1.8s ease-in-out infinite; }
 .mt-fab-item { border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; transition:transform 0.12s ease, filter 0.12s ease; }
 .mt-fab-item:active { transform:scale(0.9); filter:brightness(1.15); }
+@keyframes mtShareSpin { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(180deg) scale(0.82); } 100% { transform:rotate(360deg) scale(1); } }
+#mt-share.mt-share-loading { animation: mtShareSpin 0.9s ease-in-out infinite; pointer-events:none; }
 #mt-back, #mt-forward { transition:transform 0.12s ease, background 0.12s ease; }
 #mt-back:active, #mt-forward:active { transform:scale(0.88); background:#f0efe6; }
 #mt-next { transition:transform 0.12s ease, opacity 0.12s ease; }
@@ -56,7 +58,7 @@
 .mt-home-icon { position:absolute; width:93px; height:93px; cursor:pointer; }
 .mt-home-icon-circle { width:93px; height:93px; box-sizing:border-box; border-radius:50%; background:var(--icon-bg); border:1.5px solid transparent; transition:background 0.12s ease, border-color 0.12s ease, transform 0.12s ease; }
 .mt-home-icon-pressed .mt-home-icon-circle { background:#ffffff; border-color:#1a1a1a; transform:scale(0.92); }
-.mt-home-icon-label { position:absolute; left:-13.5px; top:106px; width:120px; text-align:center; direction:rtl; font-size:12px; color:#1a1a1a; }
+.mt-home-icon-label { position:absolute; left:-23.5px; top:104px; width:140px; text-align:center; direction:rtl; font-size:14px; color:#1a1a1a; }
 @media (max-width: 480px) {
   body { padding:0 !important; }
   #mt-phone-outer { position:fixed !important; inset:0 !important; margin:0 !important; padding:0 !important; border-radius:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; }
@@ -835,7 +837,7 @@
       </svg>
     </div>
 
-    <div id="mt-home-title" style="position:absolute; left:50%; width:300px; margin:0; text-align:center; direction:rtl; font-family:'AtlasMedium',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; font-size:32px; line-height:1.22; font-weight:400; color:#1a1a1a; z-index:2;">פרויקט הצלת<br>מי תהום</div>
+    <div id="mt-home-title" style="position:absolute; left:50%; width:320px; margin:0; text-align:center; direction:rtl; font-family:'AtlasMedium',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; font-size:38px; line-height:1.2; font-weight:400; color:#1a1a1a; z-index:2;">פרויקט הצלת<br>מי תהום</div>
 
     <div id="mt-home-subtitle" style="position:absolute; inset:0; z-index:2;">
       <svg width="375" height="650" viewBox="0 0 375 650" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
@@ -1164,6 +1166,8 @@ function advance(){
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
     p5instance: p5instance,
+    steps: steps,
+    overview: 'עוצרים את הזיהום ב-3 שלבים',
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -1426,6 +1430,8 @@ function advance(){
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
     p5instance: p5instance,
+    steps: steps,
+    overview: 'עוצרים את הזיהום ב-3 שלבים',
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -1694,6 +1700,8 @@ function advance(){
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
     p5instance: p5instance,
+    steps: steps,
+    overview: OVERVIEW,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -1976,6 +1984,8 @@ function advance(){
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
     p5instance: p5instance,
+    steps: steps,
+    overview: OVERVIEW,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -2253,6 +2263,8 @@ function advance(){
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
     p5instance: p5instance,
+    steps: steps,
+    overview: OVERVIEW,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -2435,22 +2447,54 @@ function mtShowShareStatus(text){
   }, 2200);
 }
 
+function buildShareContainer(mod){
+  const el = document.createElement('div');
+  el.id = 'mt-share-build';
+  el.style.cssText = 'position:fixed; left:-9999px; top:0; width:324px; background:#F5F1E6; padding:24px 22px; box-sizing:border-box; direction:rtl; font-family:AtlasRegular,sans-serif;';
+  let html = '<p style="direction:rtl;text-align:right;font-size:13px;color:#6b6a63;margin:0 0 18px;">'+mod.overview+'</p>';
+  mod.steps.forEach(function(s, i){
+    const last = i === mod.steps.length - 1;
+    html += '<div style="display:flex;align-items:center;gap:14px;'+(last?'':'margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #e3ddc8;')+'">'
+      + '<div style="width:72px;height:72px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">'+s.art+'</div>'
+      + '<div style="flex:1;min-width:0;">'
+        + '<p style="direction:rtl;text-align:right;font-size:16px;font-weight:600;margin:0 0 4px;color:#1a1a1a;">'+s.label+'</p>'
+        + '<p style="direction:rtl;text-align:right;font-size:12.5px;line-height:1.5;margin:0;color:#2c2c2a;">'+s.body+'</p>'
+      + '</div>'
+    + '</div>';
+  });
+  el.innerHTML = html;
+  el.querySelectorAll('svg').forEach(function(svg){
+    svg.style.maxWidth = '72px';
+    svg.style.maxHeight = '72px';
+    svg.style.width = 'auto';
+    svg.style.height = 'auto';
+  });
+  document.body.appendChild(el);
+  return el;
+}
+
 function shareCard(){
   if (!currentPoster || typeof html2canvas === 'undefined'){
     mtShowShareStatus('שיתוף לא זמין כרגע');
     return;
   }
-  const card = document.getElementById('mt-card');
+  const shareBtn = document.getElementById('mt-share');
+  if (shareBtn.classList.contains('mt-share-loading')) return;
+  shareBtn.classList.add('mt-share-loading');
+  const mod = POSTER_MODULES[currentPoster];
   const accent = META[currentPoster].fabBg;
-  mtShowShareStatus('יוצר תמונה...');
+  const posterForFile = currentPoster;
+  let buildEl;
   document.fonts.ready.then(function(){
-    return html2canvas(card, { backgroundColor: '#F5F1E6', scale: 2, useCORS: true });
+    buildEl = buildShareContainer(mod);
+    return html2canvas(buildEl, { backgroundColor: '#F5F1E6', scale: 2, useCORS: true });
   }).then(function(cardCanvas){
+    document.body.removeChild(buildEl);
     const footerH = 130;
     const out = document.createElement('canvas');
     out.width = cardCanvas.width;
-    out.height = cardCanvas.height + footerH * (cardCanvas.width / card.offsetWidth);
-    const scale = cardCanvas.width / card.offsetWidth;
+    out.height = cardCanvas.height + footerH * (cardCanvas.width / 324);
+    const scale = cardCanvas.width / 324;
     const ctx = out.getContext('2d');
     ctx.drawImage(cardCanvas, 0, 0);
     ctx.fillStyle = accent;
@@ -2481,7 +2525,7 @@ function shareCard(){
     return new Promise(function(resolve){ out.toBlob(resolve, 'image/png'); });
   }).then(function(blob){
     if (!blob) throw new Error('no blob');
-    const fileName = 'groundwater-' + currentPoster + '.png';
+    const fileName = 'groundwater-' + posterForFile + '.png';
     const file = new File([blob], fileName, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })){
       return navigator.share({ files: [file], title: 'מי תהום', text: 'שתפו כדי לשמור על מי התהום' }).catch(function(){});
@@ -2497,7 +2541,10 @@ function shareCard(){
     mtShowShareStatus('התמונה הורדה');
   }).catch(function(err){
     console.error(err);
+    if (buildEl && buildEl.parentNode) document.body.removeChild(buildEl);
     mtShowShareStatus('משהו השתבש, נסו שוב');
+  }).finally(function(){
+    shareBtn.classList.remove('mt-share-loading');
   });
 }
 
