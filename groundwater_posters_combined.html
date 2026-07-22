@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>מי תהום - קמפיין מודעות מאוחד</title>
 <style>
 @keyframes badgeBounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
@@ -36,12 +37,30 @@
 @keyframes sprayIdle { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-1deg); } }
 #mt-apple { animation: appleBob 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 #mt-spraybottle { animation: sprayIdle 4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom left; }
+#mt-home-title { top:50%; transform:translate(-50%,-50%); transition: top 0.8s cubic-bezier(.22,.61,.36,1), transform 0.8s cubic-bezier(.22,.61,.36,1); }
+#mt-home-subtitle { opacity:0; transition: opacity 0.5s ease 0.35s; }
+#mt-home-icons { opacity:0; transform:translateY(14px); transition: opacity 0.5s ease 0.45s, transform 0.5s ease 0.45s; }
+#mt-home-waves { opacity:0.28; transform:scale(1.5) translateY(60px); transform-origin:50% 100%; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.22,.61,.36,1); }
+#scene-home.mt-home-ready #mt-home-title { top:96px; transform:translateX(-50%); }
+#scene-home.mt-home-ready #mt-home-subtitle { opacity:1; }
+#scene-home.mt-home-ready #mt-home-icons { opacity:1; transform:translateY(0); }
+#scene-home.mt-home-ready #mt-home-waves { opacity:1; transform:scale(1) translateY(0); }
+.mt-home-icon { display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; }
+.mt-home-icon-circle { width:64px; height:64px; box-sizing:border-box; border-radius:50%; background:var(--icon-bg); border:1.5px solid transparent; display:flex; align-items:center; justify-content:center; transition:background 0.18s ease, border-color 0.18s ease, transform 0.18s ease; }
+.mt-home-icon-circle svg { transform:scale(1.35); }
+.mt-home-icon-pressed .mt-home-icon-circle { background:#ffffff; border-color:#1a1a1a; transform:scale(0.92); }
+.mt-home-icon-label { direction:rtl; font-size:12px; color:#1a1a1a; }
+@media (max-width: 480px) {
+  body { padding:0 !important; }
+  #mt-phone-outer { position:fixed !important; inset:0 !important; margin:0 !important; padding:0 !important; border-radius:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+  #mt-note { display:none !important; }
+}
 </style>
 </head>
 <body style="margin:0; background:#efece3; display:flex; justify-content:center; padding:24px; box-sizing:border-box;">
-  <div style="background:#efece3; border-radius:16px; padding:24px; display:flex; flex-direction:column; align-items:center;">
+  <div id="mt-phone-outer" style="background:#efece3; border-radius:16px; padding:24px; display:flex; flex-direction:column; align-items:center;">
     <div id="mt-phone" style="position:relative; width:375px; height:650px; background:#ffffff; border-radius:28px; overflow:hidden; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0;">
-<div id="scene-oil" class="mt-scene" style="display:block;">
+<div id="scene-oil" class="mt-scene" style="display:none;">
 
 
     <div style="position:absolute; left:22.56px; top:433.87px; width:333.9px; height:18.21px; z-index:1;">
@@ -779,7 +798,49 @@
       </svg>
     </div>
 
-    
+
+</div>
+<div id="scene-home" class="mt-scene" style="display:block;">
+    <div id="mt-home-waves" style="position:absolute; left:36px; top:487px; width:307.77px; height:94.84px; z-index:1;">
+      <svg width="307.77" height="94.84" viewBox="0 0 309 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path id="mt-wave1" d="M306.217 0.666992C291.047 7.53699 276.877 9.22699 264.697 0.666992C251.167 11.287 238.717 13.647 228.267 0.666992C213.837 10.127 199.277 14.147 184.357 0.666992C171.957 10.017 158.247 11.547 142.487 0.666992C128.037 13.667 112.897 14.667 96.8674 0.666992C81.6374 14.137 65.9174 15.567 49.5474 0.666992C32.7574 11.167 16.2574 13.777 0.317383 0.666992" stroke="#00AEEF" stroke-miterlimit="10"/>
+        <path id="mt-wave2" d="M308.088 23.6372C292.918 30.5072 278.748 32.1972 266.568 23.6372C253.038 34.2572 240.587 36.6172 230.137 23.6372C215.707 33.0972 201.147 37.1172 186.227 23.6372C173.827 32.9872 160.117 34.5172 144.357 23.6372C129.907 36.6372 114.767 37.6372 98.7375 23.6372C83.5075 37.1072 67.7875 38.5372 51.4175 23.6372C34.6275 34.1372 18.1275 36.7472 2.1875 23.6372" stroke="#00AEEF" stroke-miterlimit="10"/>
+        <path id="mt-wave3" d="M267.357 47.917C255.727 52.967 244.857 54.207 235.517 47.917C225.147 55.717 215.597 57.447 207.587 47.917C196.517 54.867 185.367 57.817 173.917 47.917C164.407 54.777 153.907 55.907 141.817 47.917C130.737 57.467 119.127 58.197 106.847 47.917C95.1672 57.807 83.1171 58.857 70.5671 47.917C57.6971 55.627 45.0471 57.547 32.8271 47.917" stroke="#00AEEF" stroke-miterlimit="10"/>
+        <path id="mt-wave4" d="M241.647 69.3672C232.447 73.9772 223.857 75.1072 216.477 69.3672C208.277 76.4872 200.727 78.0672 194.397 69.3672C185.647 75.7072 176.827 78.4072 167.777 69.3672C160.257 75.6272 151.947 76.6672 142.387 69.3672C133.627 78.0872 124.447 78.7572 114.727 69.3672C105.497 78.3972 95.9673 79.3572 86.0373 69.3672C75.8573 76.4072 65.8573 78.1572 56.1973 69.3672" stroke="#00AEEF" stroke-miterlimit="10"/>
+        <path id="mt-wave5" d="M204.478 90.1372C199.088 93.6072 194.048 94.4572 189.718 90.1372C184.908 95.4972 180.478 96.6872 176.768 90.1372C171.638 94.9072 166.458 96.9372 161.158 90.1372C156.748 94.8472 151.878 95.6272 146.268 90.1372C141.128 96.6972 135.748 97.1972 130.048 90.1372C124.628 96.9272 119.048 97.6572 113.228 90.1372C107.258 95.4272 101.388 96.7472 95.7275 90.1372" stroke="#00AEEF" stroke-miterlimit="10"/>
+      </svg>
+    </div>
+
+    <p id="mt-home-subtitle" style="position:absolute; left:50%; top:56px; transform:translateX(-50%); width:280px; margin:0; text-align:center; direction:rtl; font-size:13px; color:#6b6a63; z-index:2;">צעד קטן שלכם ישמור על המים של כולנו.</p>
+
+    <h1 id="mt-home-title" style="position:absolute; left:50%; width:300px; margin:0; text-align:center; direction:rtl; font-size:30px; line-height:1.25; font-weight:700; color:#1a1a1a; z-index:2;">פרויקט הצלת<br>מי תהום</h1>
+
+    <div id="mt-home-icons" style="position:absolute; left:0; right:0; top:210px; z-index:2; display:flex; flex-direction:column; align-items:center; gap:22px;">
+      <div style="display:flex; justify-content:center; gap:24px;">
+        <div class="mt-home-icon" data-poster="oil">
+          <div class="mt-home-icon-circle" style="--icon-bg:#F5A623;"></div>
+          <span class="mt-home-icon-label">שמן</span>
+        </div>
+        <div class="mt-home-icon" data-poster="pool">
+          <div class="mt-home-icon-circle" style="--icon-bg:#FC0C8E;"></div>
+          <span class="mt-home-icon-label">חומרי ניקיון</span>
+        </div>
+        <div class="mt-home-icon" data-poster="paintbrush">
+          <div class="mt-home-icon-circle" style="--icon-bg:#F6BA08;"></div>
+          <span class="mt-home-icon-label">צבע</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:24px;">
+        <div class="mt-home-icon" data-poster="spray">
+          <div class="mt-home-icon-circle" style="--icon-bg:#FC0C8E;"></div>
+          <span class="mt-home-icon-label">חומרי הדברה</span>
+        </div>
+        <div class="mt-home-icon" data-poster="pill">
+          <div class="mt-home-icon-circle" style="--icon-bg:#FC0C8E;"></div>
+          <span class="mt-home-icon-label">תרופות</span>
+        </div>
+      </div>
+    </div>
 </div>
 <div id="mt-home" style="position:absolute; right:14px; top:14px; width:40px; height:40px; border-radius:50%; background:#ffffff; box-shadow:0 1px 4px rgba(0,0,0,0.25); display:flex; align-items:center; justify-content:center; z-index:10; cursor:pointer;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
@@ -828,7 +889,7 @@
     </div>
   
     </div>
-    <p style="direction:rtl; text-align:right; font-size:12px; color:#8a8879; margin-top:10px; max-width:375px;">קמפיין מי תהום - עברו בין חמשת הפוסטרים דרך כפתור התפריט הצף (עגול, פינה ימנית תחתונה).</p>
+    <p id="mt-note" style="direction:rtl; text-align:right; font-size:12px; color:#8a8879; margin-top:10px; max-width:375px;">קמפיין מי תהום - עברו בין חמשת הפוסטרים דרך כפתור התפריט הצף (עגול, פינה ימנית תחתונה).</p>
   </div>
 </body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
@@ -949,7 +1010,7 @@ POSTER_MODULES.oil =
       updateAndDrawParticles();
     };
   };
-  new p5(sketch);
+  const p5instance = new p5(sketch);
 
   const modal=document.getElementById('mt-modal');
   const card=document.getElementById('mt-card');
@@ -1051,6 +1112,7 @@ function advance(){
     openModal: openModal,
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
+    p5instance: p5instance,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -1210,7 +1272,7 @@ POSTER_MODULES.spray =
       updateAndDrawParticles();
     };
   };
-  new p5(sketch);
+  const p5instance = new p5(sketch);
 
   const modal=document.getElementById('mt-modal');
   const card=document.getElementById('mt-card');
@@ -1312,6 +1374,7 @@ function advance(){
     openModal: openModal,
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
+    p5instance: p5instance,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -1476,7 +1539,7 @@ POSTER_MODULES.pool =
       updateAndDraw();
     };
   };
-  new p5(sketch);
+  const p5instance = new p5(sketch);
 
   const modal=document.getElementById('mt-modal');
   const card=document.getElementById('mt-card');
@@ -1579,6 +1642,7 @@ function advance(){
     openModal: openModal,
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
+    p5instance: p5instance,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -1757,7 +1821,7 @@ POSTER_MODULES.paintbrush =
       updateAndDraw();
     };
   };
-  new p5(sketch);
+  const p5instance = new p5(sketch);
 
   const modal=document.getElementById('mt-modal');
   const card=document.getElementById('mt-card');
@@ -1860,6 +1924,7 @@ function advance(){
     openModal: openModal,
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
+    p5instance: p5instance,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
@@ -2033,7 +2098,7 @@ POSTER_MODULES.pill =
       updateAndDraw();
     };
   };
-  new p5(sketch);
+  const p5instance = new p5(sketch);
 
   const modal=document.getElementById('mt-modal');
   const card=document.getElementById('mt-card');
@@ -2136,13 +2201,14 @@ function advance(){
     openModal: openModal,
     tryOpenStep: tryOpenStep,
     dismissHintFn: dismissHintText,
+    p5instance: p5instance,
     get hasInteracted(){ return hasInteracted; }
   };
 })();
 
 const ORDER = ["spray", "oil", "pool", "paintbrush", "pill"];
 const META = {"oil": {"ringAccent": "#F6BA08", "fabBg": "#F5A623", "fabIconStroke": "#1a1a1a", "icon": "pot"}, "spray": {"ringAccent": "#FC0C8E", "fabBg": "#FC0C8E", "fabIconStroke": "#ffffff", "icon": "spray"}, "pool": {"ringAccent": "#FC0C8E", "fabBg": "#FC0C8E", "fabIconStroke": "#ffffff", "icon": "bottle"}, "paintbrush": {"ringAccent": "#F6BA08", "fabBg": "#F6BA08", "fabIconStroke": "#ffffff", "icon": "brush"}, "pill": {"ringAccent": "#FC0C8E", "fabBg": "#FC0C8E", "fabIconStroke": "#ffffff", "icon": "pill"}};
-let currentPoster = "oil";
+let currentPoster = null;
 let hintTimer = null;
 
 function iconSvg(name){
@@ -2211,11 +2277,13 @@ function applyAccent(name){
   phone.style.setProperty('--fab-icon-stroke', META[name].fabIconStroke);
 }
 
-function switchPoster(name){
-  if (name === currentPoster){ return; }
-  document.getElementById('scene-' + currentPoster).style.display = 'none';
+function enterPoster(name){
+  document.getElementById('scene-home').style.display = 'none';
+  document.getElementById('mt-home').style.display = 'flex';
+  document.getElementById('mt-fab-wrap').style.display = 'flex';
   currentPoster = name;
   document.getElementById('scene-' + name).style.display = 'block';
+  POSTER_MODULES[name].p5instance.loop();
   document.getElementById('mt-modal').style.display = 'none';
   applyAccent(name);
   document.getElementById('mt-progress').innerHTML = buildProgressSVG(META[name].ringAccent);
@@ -2223,6 +2291,37 @@ function switchPoster(name){
   updateHintVisibility();
   armHintTimer();
   renderFab();
+}
+
+function switchPoster(name){
+  if (name === currentPoster){ return; }
+  document.getElementById('scene-' + currentPoster).style.display = 'none';
+  POSTER_MODULES[currentPoster].p5instance.noLoop();
+  enterPoster(name);
+}
+
+function showHome(animate){
+  clearTimeout(hintTimer);
+  if (currentPoster){
+    document.getElementById('scene-' + currentPoster).style.display = 'none';
+    POSTER_MODULES[currentPoster].p5instance.noLoop();
+    currentPoster = null;
+  }
+  document.getElementById('mt-modal').style.display = 'none';
+  document.getElementById('mt-home').style.display = 'none';
+  document.getElementById('mt-fab-wrap').style.display = 'none';
+  fabOpen = false;
+  fabMenu.style.display = 'none';
+  document.querySelectorAll('#scene-home .mt-home-icon-pressed').forEach(function(el){
+    el.classList.remove('mt-home-icon-pressed');
+  });
+  const homeScene = document.getElementById('scene-home');
+  homeScene.style.display = 'block';
+  if (animate){
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ homeScene.classList.add('mt-home-ready'); });
+    });
+  }
 }
 
 const fab = document.getElementById('mt-fab');
@@ -2256,12 +2355,35 @@ fab.onclick = function(){
   fabMenu.style.display = fabOpen ? 'flex' : 'none';
 };
 
-document.getElementById('mt-home').onclick = function(){};
+document.getElementById('mt-home').onclick = function(){ showHome(false); };
 
-applyAccent(currentPoster);
-document.getElementById('mt-progress').innerHTML = buildProgressSVG(META[currentPoster].ringAccent);
-wireProgressDots();
-renderFab();
-armHintTimer();
+document.querySelectorAll('#scene-home .mt-home-icon').forEach(function(el){
+  const posterName = el.getAttribute('data-poster');
+  el.querySelector('.mt-home-icon-circle').innerHTML = iconSvg(META[posterName].icon);
+  el.onclick = function(){
+    el.classList.add('mt-home-icon-pressed');
+    setTimeout(function(){ enterPoster(posterName); }, 220);
+  };
+});
+
+ORDER.forEach(function(name){
+  POSTER_MODULES[name].p5instance.noLoop();
+});
+
+showHome(true);
+
+const phone = document.getElementById('mt-phone');
+const mtMobileQuery = window.matchMedia('(max-width: 480px)');
+function fitPhoneToViewport(){
+  if (mtMobileQuery.matches){
+    const scale = Math.min(window.innerWidth/375, window.innerHeight/650);
+    phone.style.transform = 'scale(' + scale + ')';
+  } else {
+    phone.style.transform = '';
+  }
+}
+window.addEventListener('resize', fitPhoneToViewport);
+window.addEventListener('orientationchange', fitPhoneToViewport);
+fitPhoneToViewport();
 </script>
 </html>
