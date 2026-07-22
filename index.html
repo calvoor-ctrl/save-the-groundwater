@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>מי תהום - קמפיין מודעות מאוחד</title>
 <style>
+* { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+html, body { -webkit-tap-highlight-color: transparent; }
 @keyframes badgeBounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 @keyframes waveDrift1 { 0%,100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
 @keyframes waveDrift2 { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
@@ -45,12 +47,12 @@
 @keyframes sprayIdle { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-1deg); } }
 #mt-apple { animation: appleBob 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 #mt-spraybottle { animation: sprayIdle 4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom left; }
-#mt-home-title { top:209px; transform:translateX(-50%); opacity:0; transition: top 0.8s cubic-bezier(.22,.61,.36,1) 0.9s, opacity 0.6s ease 0.9s; }
+#mt-home-title { top:193px; transform:translateX(-50%); opacity:0; transition: top 0.8s cubic-bezier(.22,.61,.36,1) 0.9s, opacity 0.6s ease 0.9s; }
 #mt-home-subtitle { opacity:0; transition: opacity 0.5s ease 1.15s; }
 #mt-home-icons { opacity:0; transform:translateY(14px); transition: opacity 0.5s ease 1.35s, transform 0.5s ease 1.35s; }
 #mt-home-splash-bg { opacity:1; transition: opacity 0.7s ease 0.1s; }
 #mt-home-waves { opacity:0; transition: opacity 0.8s ease 0.2s; }
-#scene-home.mt-home-ready #mt-home-title { top:92px; opacity:1; }
+#scene-home.mt-home-ready #mt-home-title { top:76px; opacity:1; }
 #scene-home.mt-home-ready #mt-home-subtitle { opacity:1; }
 #scene-home.mt-home-ready #mt-home-icons { opacity:1; transform:translateY(0); }
 #scene-home.mt-home-ready #mt-home-splash-bg { opacity:0; }
@@ -837,7 +839,7 @@
       </svg>
     </div>
 
-    <div id="mt-home-title" style="position:absolute; left:50%; width:320px; margin:0; text-align:center; direction:rtl; font-family:'AtlasMedium',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; font-size:38px; line-height:1.2; font-weight:400; color:#1a1a1a; z-index:2;">פרויקט הצלת<br>מי תהום</div>
+    <div id="mt-home-title" style="position:absolute; left:50%; width:320px; margin:0; text-align:center; direction:rtl; font-family:'AtlasMedium',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; font-size:42px; line-height:1.12; font-weight:400; color:#1a1a1a; z-index:2;">פרויקט הצלת<br>מי תהום</div>
 
     <div id="mt-home-subtitle" style="position:absolute; inset:0; z-index:2;">
       <svg width="375" height="650" viewBox="0 0 375 650" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;">
